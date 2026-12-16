@@ -14,7 +14,7 @@ pip install pandas numpy statsmodels scipy plotly kaleido
 
 Before running the workflow, ensure the following inputs are available:
 
-1. **Performance / ROPE table (`df`)**: Tab-delimited file with AUROC estimates and Region of Practical Equivalence (ROPE) indicators:
+1. **Performance / ROPE table (`df`)**: Tab-delimited file with AUROC estimates and Region of Practical Equivalence (ROPE) indicators. This file can be obtained by following parts 2 and 3 for estimating ROPE from this script (https://github.com/Sabramow/PRS_Var/blob/master/PGS_Variability_Pipeline.qmd).
 
    | model | mean | lower | upper | CI_95 | pract_equiv_005 | ROPE_005 | pract_equiv_01 | ROPE_01 | pract_equiv_02 | ROPE_02 | pract_equiv_04 | probability | ROPE_04 | prob_dif | metric | ROPE_color |
    | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -25,6 +25,7 @@ Before running the workflow, ensure the following inputs are available:
 4. **Posterior PGS samples (`t2d_prscs`)**: Tab-delimited file indexed by `IID` with $m$ columns representing individual posterior draws (already PC-regressed and standardized).
 5. **Ancestry table (`anc`)**: DataFrame indexed by person ID (`IID` / `research_id`) with an ancestry label column (default: `ancestry_pred_other`, e.g., `'eur'`, `'amr'`, `'afr'`). Required whenever filtering by ancestry (`anc_filtering` or `pop`).
 
+As examples, we list variables used for T2D PGS analyses, however the functions are flexible to other specified traits as well.
 ---
 
 ## Workflow
